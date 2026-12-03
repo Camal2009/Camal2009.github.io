@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal Portfolio of an Information Systems student at SITE 1101. Showcasing software engineering, robotics prototypes, and STEM mentorship.">
-  <title>Home | Information Systems Portfolio</title>
+  <meta name="description" content="Personal Portfolio of Jamal Aghayev, an Information Systems student at SITE 1101. Showcasing software engineering, robotics prototypes, and STEM mentorship.">
+  <title>Home | Jamal Aghayev — Portfolio</title>
   
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -19,9 +19,9 @@
        ========================================================================= -->
   <header class="site-header">
     <div class="container header-container">
-      <a href="index.html" class="brand-link" aria-label="Portfolio Home">
+      <a href="index.html" class="brand-link" aria-label="Jamal Aghayev Portfolio Home">
         <img src="assets/images/favicon.svg" alt="Portfolio Logo" class="brand-logo" width="34" height="34">
-        <span>Portfolio<span class="brand-tag">SITE 1101</span></span>
+        <span>Jamal Aghayev<span class="brand-tag">SITE 1101</span></span>
       </a>
 
       <!-- Mobile Navigation Hamburger -->
@@ -60,8 +60,8 @@
         <div class="hero-grid">
           <div class="hero-content">
             <div class="hero-badge-row">
-              <span class="badge badge-primary">Undergraduate Student</span>
-              <span class="badge badge-success">Open to Collaboration</span>
+              <span class="badge badge-primary">Jamal Aghayev</span>
+              <span class="badge badge-success">Undergraduate Student</span>
             </div>
 
             <h1 id="hero-title" class="hero-title">
@@ -69,7 +69,7 @@
             </h1>
 
             <p class="hero-lead">
-              Hello! I am an Information Systems student taking <strong>SITE 1101: Principles of Information Systems</strong>. 
+              Hello! I am <strong>Jamal Aghayev</strong>, an Information Systems student taking <strong>SITE 1101: Principles of Information Systems</strong>. 
               My focus lies in building reliable web applications, exploring embedded robotics, and mentoring emerging learners through hands-on computational thinking.
             </p>
 
@@ -86,17 +86,33 @@
             </div>
           </div>
 
-          <!-- Profile Photo / Avatar Placeholder -->
+          <!-- Profile Photo / Interactive Browse on Hover -->
           <div class="hero-avatar-wrapper">
             <div class="avatar-halo"></div>
-            <img 
-              src="assets/images/avatar-placeholder.svg" 
-              alt="Portrait of the Student Developer" 
-              class="profile-avatar"
-              width="320" 
-              height="320"
-              loading="eager"
-            >
+            <div class="avatar-frame">
+              <img 
+                id="profile-avatar-img"
+                src="assets/images/avatar-placeholder.svg" 
+                alt="Portrait of Jamal Aghayev" 
+                class="profile-avatar"
+                width="320" 
+                height="320"
+                loading="eager"
+              >
+              <div class="avatar-upload-overlay">
+                <label for="avatar-file-input" class="avatar-upload-btn" tabindex="0">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>Browse Photo</span>
+                </label>
+                <button id="avatar-reset-btn" type="button" class="avatar-reset-btn" hidden>
+                  Reset Default
+                </button>
+                <input id="avatar-file-input" type="file" accept="image/*" hidden>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -231,7 +247,7 @@
         <div class="footer-brand">
           <h4>
             <img src="assets/images/favicon.svg" alt="" width="20" height="20">
-            Information Systems Portfolio
+            Jamal Aghayev &bull; Portfolio
           </h4>
           <p class="footer-desc">
             Developed as part of the <strong>SITE 1101: Principles of Information Systems</strong> curriculum. 
@@ -263,7 +279,7 @@
 
       <div class="footer-bottom">
         <div>
-          &copy; <span id="current-year">2026</span> Student Portfolio. All rights reserved.
+          &copy; <span id="current-year">2026</span> Jamal Aghayev. All rights reserved.
         </div>
 
         <!-- Repository link with GitHub icon -->

@@ -502,19 +502,100 @@ code, kbd, samp {
   100% { transform: scale(1.08); opacity: 0.9; }
 }
 
-.profile-avatar {
+.avatar-frame {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 320px;
+  aspect-ratio: 1 / 1;
   border-radius: 28px;
+  overflow: hidden;
   box-shadow: var(--shadow-lg);
   border: 2px solid var(--border-accent);
-  transition: transform var(--transition-normal);
+  transition: transform var(--transition-normal), border-color var(--transition-normal);
 }
 
-.profile-avatar:hover {
+.avatar-frame:hover {
   transform: scale(1.03) rotate(-1deg);
+  border-color: var(--color-primary);
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-upload-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 15, 25, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+}
+
+.avatar-frame:hover .avatar-upload-overlay,
+.avatar-frame:focus-within .avatar-upload-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.avatar-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.2rem;
+  background: var(--color-primary);
+  color: #0b0f19;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.avatar-upload-btn:hover,
+.avatar-upload-btn:focus-visible {
+  background: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+  outline: none;
+}
+
+.avatar-upload-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.avatar-reset-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.avatar-reset-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+.player-avatar-hud {
+  object-fit: cover;
 }
 
 /* Quick Highlights / Stats Grid on Home */

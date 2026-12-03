@@ -665,12 +665,125 @@
   }
 
   /* ==========================================================================
-     6. Application Lifecycle
+     6. Interactive Profile Photo Upload (Hover Browse)
+     ========================================================================== */
+  const AVATAR_STORAGE_KEY = 'site_portfolio_custom_avatar';
+  const DEFAULT_AVATAR_SRC = 'assets/images/avatar-placeholder.svg';
+
+  function applyAvatarToPage(src, isCustom) {
+    const profileImg = document.getElementById('profile-avatar-img');
+    const hudImg = document.getElementById('hud-avatar-img');
+    const resetBtn = document.getElementById('avatar-reset-btn');
+
+    if (profileImg) profileImg.src = src;
+    if (hudImg) hudImg.src = src;
+    if (resetBtn) resetBtn.hidden = !isCustom;
+  }
+
+  function compressImageToDataUrl(file, maxSize, callback) {
+    if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
+      const reader = new FileReader();
+      reader.onload = (ev) => callback(ev.target.result);
+      reader.readAsDataURL(file);
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const width = Math.round(img.width * scale);
+        const height = Math.round(img.height * scale);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          callback(ev.target.result);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        callback(canvas.toDataURL(outputType, 0.88));
+      };
+      img.onerror = () => callback(ev.target.result);
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function initAvatarUpload() {
+    // Restore saved photo across all pages (Home & Gamified Resume HUD)
+    try {
+      const savedAvatar = localStorage.getItem(AVATAR_STORAGE_KEY);
+      if (savedAvatar) {
+        applyAvatarToPage(savedAvatar, true);
+      }
+    } catch (e) {
+      console.warn('Could not read saved avatar from localStorage', e);
+    }
+
+    const fileInput = document.getElementById('avatar-file-input');
+    const resetBtn = document.getElementById('avatar-reset-btn');
+    const uploadLabel = document.querySelector('.avatar-upload-btn');
+
+    if (uploadLabel && fileInput) {
+      uploadLabel.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+          showToast('Please select a valid image file.');
+          return;
+        }
+
+        compressImageToDataUrl(file, 640, (dataUrl) => {
+          applyAvatarToPage(dataUrl, true);
+          playBeep(620, 0.08);
+          try {
+            localStorage.setItem(AVATAR_STORAGE_KEY, dataUrl);
+            showToast('Profile photo updated!');
+          } catch (err) {
+            showToast('Photo previewed (too large to save across reloads).');
+          }
+        });
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(AVATAR_STORAGE_KEY);
+        } catch (e) {
+          // Ignore storage error
+        }
+        if (fileInput) fileInput.value = '';
+        applyAvatarToPage(DEFAULT_AVATAR_SRC, false);
+        playBeep(440, 0.06);
+        showToast('Reverted to default avatar.');
+      });
+    }
+  }
+
+  /* ==========================================================================
+     7. Application Lifecycle
      ========================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initNavigation();
     initGamifiedDashboard();
     initProjectFilters();
+    initAvatarUpload();
   });
 })();

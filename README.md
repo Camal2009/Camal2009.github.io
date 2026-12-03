@@ -1,4 +1,4 @@
-# Personal Portfolio & Information Systems Showcase
+# Jamal Aghayev — Personal Portfolio & Information Systems Showcase
 
 > *"The loud claim fades; the quiet deed remains."* — **Tao Te Ching**
 
@@ -62,7 +62,7 @@ personal-portfolio/
 ## 🖥️ Page Structure & Core Features
 
 ### 1. Home Page (`index.html`)
-- **Hero Showcase:** Profile photo placeholder with an animated radial gradient halo, tailored student summary, and quick action buttons.
+- **Hero Showcase:** Profile photo with an animated radial gradient halo, interactive **hover-to-browse photo picker** (allowing you to select and persist a photo from your computer), tailored summary for **Jamal Aghayev**, and quick action buttons.
 - **Core Dimensions:** Metrics cards highlighting course standing, completed projects, and static deployment status.
 - **Key Projects Preview:** Quick-access cards introducing Project 1, Project 2, and Project 3.
 - **Course Motto Banner:** Embedded Tao Te Ching quote banner (`"The loud claim fades; the quiet deed remains"`).
